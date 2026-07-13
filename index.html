@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Instagram — @rodrigovaladares_</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f0f; color: #e8e6e1; padding: 40px; max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: #888; margin-bottom: 32px; border-bottom: 1px solid #222; padding-bottom: 16px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 40px; }
+  .metric { background: #1a1a1a; border-radius: 10px; padding: 16px; }
+  .metric.highlight { background: #0d1f2d; border: 1px solid #1e4060; }
+  .metric-label { font-size: 11px; color: #666; margin-bottom: 6px; }
+  .metric-value { font-size: 22px; font-weight: 500; color: #e8e6e1; }
+  .metric.highlight .metric-value { color: #5ba3d9; }
+  .metric-sub { font-size: 11px; color: #555; margin-top: 4px; }
+  .section-title { font-size: 13px; font-weight: 500; color: #aaa; margin-bottom: 4px; }
+  .section-sub { font-size: 11px; color: #555; margin-bottom: 14px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+  .chart-wrap { position: relative; width: 100%; height: 220px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 11px; color: #666; }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .row-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #222; font-size: 12px; }
+  .row-item:last-child { border-bottom: none; }
+  .row-label { color: #999; max-width: 75%; }
+  .row-val { font-weight: 500; color: #e8e6e1; }
+  .insight-box { background: #1a1a1a; border-radius: 10px; padding: 24px; margin-bottom: 40px; }
+  .insight-title { font-size: 13px; font-weight: 500; color: #e8e6e1; margin-bottom: 20px; }
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .big-num { font-size: 30px; font-weight: 500; color: #e24b4a; margin-bottom: 6px; }
+  .big-num.warn { color: #ef9f27; }
+  .big-desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .section-block { margin-bottom: 40px; }
+  .green { color: #1d9e75; }
+  .red { color: #e24b4a; }
+  .page-break { page-break-after: always; margin-bottom: 60px; padding-bottom: 40px; border-bottom: 2px solid #222; }
+</style>
+</head>
+<body>
+
+<h1>Relatório de Alcance e Views · Instagram · 13 de junho a 13 de julho de 2026 · Dados públicos do feed</h1>
+
+<!-- SLIDE 1: MÉTRICAS GERAIS -->
+<div class="page-break">
+  <div class="metric-grid">
+    <div class="metric highlight">
+      <div class="metric-label">@rodrigovaladares_</div>
+      <div class="metric-value">11,05M</div>
+      <div class="metric-sub">13/jun–13/jul · 97 posts · 79 reels</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">@nikolasferreiradm</div>
+      <div class="metric-value">118,3M</div>
+      <div class="metric-sub">13/jun–13/jul · 9 posts · 8 reels</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">@bolsonarosp (Eduardo)</div>
+      <div class="metric-value">43,3M</div>
+      <div class="metric-sub">13/jun–13/jul · 52 posts · 42 reels</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">@andrefernandes</div>
+      <div class="metric-value">56M</div>
+      <div class="metric-sub">13/jun–13/jul · 9 posts · 9 reels</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">@gusgayer</div>
+      <div class="metric-value">17,6M</div>
+      <div class="metric-sub">13/jun–13/jul · 50 posts · 42 reels</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: GRÁFICOS COMPARATIVOS -->
+  <div class="two-col">
+    <div>
+      <div class="section-title">Views totais em 30 dias (milhões)</div>
+      <div class="section-sub">Nikolas acumula 10x mais views que Rodrigo com 10x menos posts</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#e24b4a"></span>@rodrigovaladares_</span>
+        <span><span class="dot" style="background:#3266ad"></span>Concorrentes</span>
+      </div>
+      <div class="chart-wrap"><canvas id="c1"></canvas></div>
+    </div>
+    <div>
+      <div class="section-title">Média de views por reel publicado</div>
+      <div class="section-sub">Eficiência por post — o que cada publicação entrega de alcance</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#e24b4a"></span>@rodrigovaladares_</span>
+        <span><span class="dot" style="background:#3266ad"></span>Concorrentes</span>
+      </div>
+      <div class="chart-wrap"><canvas id="c2"></canvas></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-title">Posts publicados em 30 dias</div>
+      <div class="section-sub">Rodrigo publica 3x por dia. Os concorrentes publicam ~1x a cada 3 dias.</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#e24b4a"></span>Rodrigo (93)</span>
+        <span><span class="dot" style="background:#3266ad"></span>Concorrentes (8–10)</span>
+      </div>
+      <div class="chart-wrap"><canvas id="c3"></canvas></div>
+    </div>
+    <div>
+      <div class="section-title">Distribuição dos 75 Reels de @rodrigovaladares_</div>
+      <div class="section-sub">43% dos reels ficam abaixo de 50k views — sem consistência de entrega</div>
+      <div class="legend">
+        <span><span class="dot" style="background:#1d9e75"></span>Viral</span>
+        <span><span class="dot" style="background:#3266ad"></span>Bom</span>
+        <span><span class="dot" style="background:#ef9f27"></span>Médio</span>
+        <span><span class="dot" style="background:#e24b4a"></span>Baixo</span>
+      </div>
+      <div class="chart-wrap"><canvas id="c5"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: OS 3 NÚMEROS -->
+<div class="page-break">
+  <div class="insight-box">
+    <div class="insight-title">Os 3 números que explicam tudo</div>
+    <div class="insight-grid">
+      <div>
+        <div class="big-num">10,8M vs 42,9M</div>
+        <div class="big-desc">Views de Rodrigo vs Eduardo Bolsonaro em 30 dias. Eduardo posta 51 vezes e entrega 4x mais views com metade dos posts.</div>
+      </div>
+      <div>
+        <div class="big-num">6,1M vs 1,2M</div>
+        <div class="big-desc">Pior reel do Nikolas vs melhor reel do Rodrigo. O post de MENOR desempenho do Nikolas entrega 5x mais views que o MELHOR post do Rodrigo.</div>
+      </div>
+      <div>
+        <div class="big-num warn">656x</div>
+        <div class="big-desc">Variação entre o melhor (1,19M) e o pior (1,8k) reel do Rodrigo nos últimos 30 dias. Alta instabilidade de entrega.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: TOP vs BOTTOM -->
+  <div class="two-col">
+    <div>
+      <div class="section-title green">Top 7 reels — o que alcança +400k views</div>
+      <div class="section-sub">Padrão: antagonismo + personagem forte + pauta nacional</div>
+      <div class="row-item"><span class="row-label">Lula fazendo Brasil passar vergonha</span><span class="row-val">1,19M</span></div>
+      <div class="row-item"><span class="row-label">Reação da esquerda quando ouve a verdade</span><span class="row-val">591k</span></div>
+      <div class="row-item"><span class="row-label">Com Lula, o brasileiro toma de 7x1 todo dia</span><span class="row-val">576k</span></div>
+      <div class="row-item"><span class="row-label">O Galego está de olho! (polêmica)</span><span class="row-val">542k</span></div>
+      <div class="row-item"><span class="row-label">Parabéns @bolsonarosp (emocional)</span><span class="row-val">515k</span></div>
+      <div class="row-item"><span class="row-label">Carlos Bolsonaro confirma vinda a Sergipe</span><span class="row-val">509k</span></div>
+      <div class="row-item"><span class="row-label">Eduardo Bolsonaro mais votado da história</span><span class="row-val">455k</span></div>
+    </div>
+    <div>
+      <div class="section-title red">Bottom 7 reels — o que fica abaixo de 15k views</div>
+      <div class="section-sub">Padrão: agenda local + institucional + declarações genéricas</div>
+      <div class="row-item"><span class="row-label">Evento Se Liga Aí no Delmar Hotel</span><span class="row-val">4,4k</span></div>
+      <div class="row-item"><span class="row-label">Escola de costura inaugurada</span><span class="row-val">6,4k</span></div>
+      <div class="row-item"><span class="row-label">206 anos da Emancipação Política</span><span class="row-val">6,6k</span></div>
+      <div class="row-item"><span class="row-label">A indústria da pobreza precisa acabar</span><span class="row-val">10,7k</span></div>
+      <div class="row-item"><span class="row-label">O crime organizado cresceu com o governo</span><span class="row-val">11k</span></div>
+      <div class="row-item"><span class="row-label">Liberdade para trabalhar e empreender</span><span class="row-val">11,3k</span></div>
+      <div class="row-item"><span class="row-label">Carta ao povo — @flaviobolsonaro</span><span class="row-val">11,9k</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5B: DIAGNÓSTICO COMPARATIVO -->
+<div class="page-break" style="margin-top:60px;">
+  <div style="margin-bottom:28px;">
+    <div class="section-title" style="font-size:15px;color:#e8e6e1;margin-bottom:6px;">Diagnóstico Comparativo — @rodrigovaladares_ vs os 4 concorrentes</div>
+    <div class="section-sub">13/jun → 13/jul · O que os números revelam sobre cada erro específico</div>
+  </div>
+
+  <!-- ERRO 1: EFICIÊNCIA POR POST -->
+  <div style="background:#1a1a1a;border-radius:10px;padding:24px;margin-bottom:16px;border-left:3px solid #e24b4a;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;color:#e24b4a;letter-spacing:.08em;margin-bottom:8px;">Erro 1 — Menor eficiência por post de todos</div>
+        <div style="font-size:24px;font-weight:500;color:#e8e6e1;margin-bottom:10px;">113k views/post <span style="font-size:14px;color:#666;">· último lugar</span></div>
+        <div style="font-size:12px;color:#888;line-height:1.8;">
+          Rodrigo posta <strong style="color:#aaa">97 vezes</strong> e entrega 113k views por post.<br>
+          Gayer posta 50 vezes e entrega <strong style="color:#aaa">352k por post</strong> — 3x mais.<br>
+          Eduardo posta 52 vezes e entrega <strong style="color:#aaa">832k por post</strong> — 7x mais.<br>
+          André posta 9 vezes e entrega <strong style="color:#aaa">6,2M por post</strong> — 55x mais.<br>
+          Postar mais não está gerando mais resultado. Está gerando menos por unidade.
+        </div>
+      </div>
+      <div>
+        <div class="section-sub">Views por post publicado (período idêntico)</div>
+        <div style="height:180px;position:relative;"><canvas id="cComp1"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERRO 2: PISO -->
+  <div style="background:#1a1a1a;border-radius:10px;padding:24px;margin-bottom:16px;border-left:3px solid #e24b4a;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;color:#e24b4a;letter-spacing:.08em;margin-bottom:8px;">Erro 2 — Conteúdo morto destruindo o algoritmo</div>
+        <div style="font-size:24px;font-weight:500;color:#e8e6e1;margin-bottom:10px;">Pior reel: 2.077 views</div>
+        <div style="font-size:12px;color:#888;line-height:1.8;">
+          O pior reel do Rodrigo no período: <strong style="color:#e24b4a">2.077 views</strong>.<br>
+          O pior reel do Gayer: <strong style="color:#aaa">94.606</strong> — 45x mais.<br>
+          O pior reel do Eduardo: <strong style="color:#aaa">226.259</strong> — 109x mais.<br>
+          O pior reel do André: <strong style="color:#aaa">1.823.951</strong> — 878x mais.<br>
+          O pior reel do Nikolas: <strong style="color:#aaa">6.115.454</strong> — 2.947x mais.<br><br>
+          Cada post abaixo de 10k é um <strong style="color:#e24b4a">voto negativo</strong> que o algoritmo registra. O perfil acumula esses votos e o Instagram reduz a distribuição geral.
+        </div>
+      </div>
+      <div>
+        <div class="section-sub">Pior reel de cada perfil no período (views)</div>
+        <div style="height:180px;position:relative;"><canvas id="cComp2"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERRO 3: TETO -->
+  <div style="background:#1a1a1a;border-radius:10px;padding:24px;margin-bottom:16px;border-left:3px solid #ef9f27;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;">
+      <div>
+        <div style="font-size:11px;text-transform:uppercase;color:#ef9f27;letter-spacing:.08em;margin-bottom:8px;">Erro 3 — Teto bloqueado em 1,19M</div>
+        <div style="font-size:24px;font-weight:500;color:#e8e6e1;margin-bottom:10px;">Melhor reel: 1,19M views</div>
+        <div style="font-size:12px;color:#888;line-height:1.8;">
+          Nenhum reel do Rodrigo ultrapassou 1,2M no período.<br>
+          Gayer tem um reel com <strong style="color:#aaa">1,63M</strong>.<br>
+          Eduardo tem reels de <strong style="color:#aaa">5,75M e 4,62M</strong>.<br>
+          André tem reels de <strong style="color:#aaa">15,35M e 12,36M</strong>.<br>
+          Nikolas tem reels de <strong style="color:#aaa">27,8M e 25,4M</strong>.<br><br>
+          O teto do Rodrigo é competitivo para o tamanho do perfil, mas o algoritmo distribui mais para perfis que já demonstraram capacidade de viralização em escala maior.
+        </div>
+      </div>
+      <div>
+        <div class="section-sub">Melhor reel de cada perfil no período (views)</div>
+        <div style="height:180px;position:relative;"><canvas id="cComp3"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERRO 4: IDENTIDADE -->
+  <div style="background:#1a1a1a;border-radius:10px;padding:24px;margin-bottom:16px;border-left:3px solid #3266ad;">
+    <div style="font-size:11px;text-transform:uppercase;color:#3266ad;letter-spacing:.08em;margin-bottom:10px;">Erro 4 — Identidade fragmentada vs nicho claro dos concorrentes</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:8px;">
+      <div style="text-align:center;padding:16px;background:#111;border-radius:8px;">
+        <div style="font-size:12px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">@nikolasferreiradm</div>
+        <div style="font-size:11px;color:#666;line-height:1.7;">Dados + ironia. Tom de debate intelectual. Confronto com a esquerda usando estatísticas.</div>
+        <div style="margin-top:10px;font-size:13px;font-weight:500;color:#1d9e75;">118,3M views</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:#111;border-radius:8px;">
+        <div style="font-size:12px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">@bolsonarosp</div>
+        <div style="font-size:11px;color:#666;line-height:1.7;">Família Bolsonaro. Direita patriota. Breaking news + posicionamento forte.</div>
+        <div style="margin-top:10px;font-size:13px;font-weight:500;color:#1d9e75;">43,3M views</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:#111;border-radius:8px;">
+        <div style="font-size:12px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">@gusgayer</div>
+        <div style="font-size:11px;color:#666;line-height:1.7;">Humor político. Reações exageradas. Tom leve com crítica ao governo.</div>
+        <div style="margin-top:10px;font-size:13px;font-weight:500;color:#1d9e75;">17,6M views</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:#111;border-radius:8px;">
+        <div style="font-size:12px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">@andrefernandes</div>
+        <div style="font-size:11px;color:#666;line-height:1.7;">Ceará + pauta nacional. Discurso direto. Candidato ao governo com identidade regional forte.</div>
+        <div style="margin-top:10px;font-size:13px;font-weight:500;color:#1d9e75;">56M views</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:#0d1f2d;border-radius:8px;border:1px solid #1e4060;">
+        <div style="font-size:12px;font-weight:500;color:#5ba3d9;margin-bottom:8px;">@rodrigovaladares_</div>
+        <div style="font-size:11px;color:#666;line-height:1.7;">Mistura agenda local + pauta nacional + institucional + cortes de entrevistas. Sem identidade fixa.</div>
+        <div style="margin-top:10px;font-size:13px;font-weight:500;color:#e24b4a;">11,05M views</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESUMO FINAL -->
+  <div style="background:#111;border:1px solid #2a2a2a;border-radius:10px;padding:28px;">
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#555;margin-bottom:16px;">O que precisa mudar — em ordem de prioridade</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
+          <span style="background:#e24b4a;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;flex-shrink:0;">1º</span>
+          <div style="font-size:12px;color:#888;line-height:1.7;"><strong style="color:#aaa">Eliminar conteúdo morto.</strong> Qualquer post abaixo de 20k prejudica o perfil inteiro. Se o conteúdo não tem potencial de alcance, não deve ir para o feed.</div>
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
+          <span style="background:#e24b4a;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;flex-shrink:0;">2º</span>
+          <div style="font-size:12px;color:#888;line-height:1.7;"><strong style="color:#aaa">Definir uma identidade.</strong> Escolher um nicho dominante: debate com dados (Nikolas), regional com impacto nacional (André Fernandes) ou pauta Sergipe com posicionamento forte. Não misturar tudo ao mesmo tempo.</div>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
+          <span style="background:#ef9f27;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;flex-shrink:0;">3º</span>
+          <div style="font-size:12px;color:#888;line-height:1.7;"><strong style="color:#aaa">Aumentar o teto.</strong> Os melhores reels do Rodrigo (1M+) têm pauta nacional + antagonismo claro. Mais desse formato, menos cortes genéricos.</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <span style="background:#3266ad;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;flex-shrink:0;">4º</span>
+          <div style="font-size:12px;color:#888;line-height:1.7;"><strong style="color:#aaa">Aparecer mais.</strong> Rodrigo falando direto para câmera performa consistentemente melhor que cortes de entrevistas. Rosto + voz + posição = identidade que o algoritmo aprende a distribuir.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: DIAGNÓSTICO — O QUE ESTÁ ERRADO -->
+<div class="page-break" style="margin-top:60px;">
+  <div style="margin-bottom:28px;">
+    <div class="section-title" style="font-size:15px;color:#e8e6e1;margin-bottom:6px;">Diagnóstico: O que @rodrigovaladares_ está fazendo de errado</div>
+    <div class="section-sub" style="font-size:12px;">4 causas identificadas com base nos dados reais dos últimos 30 dias</div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;">
+
+    <div style="background:#1a1a1a;border-radius:10px;padding:24px;border-left:3px solid #e24b4a;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#e24b4a;margin-bottom:10px;">Problema 1 — Frequência excessiva</div>
+      <div style="font-size:28px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">94 posts <span style="font-size:16px;color:#666;">em 30 dias</span></div>
+      <div style="font-size:12px;color:#888;line-height:1.7;">
+        Eduardo Bolsonaro posta <strong style="color:#aaa">51 vezes</strong> e entrega 42,9M views. Rodrigo posta 94 vezes e entrega 10,8M.<br>
+        O problema não é só quantidade — é que <strong style="color:#aaa">os posts do Rodrigo competem entre si</strong> pela mesma audiência e muitos puxam a média para baixo.<br>
+        O Instagram penaliza perfis com baixo engajamento médio reduzindo a distribuição de <em>todos</em> os posts, inclusive os bons.
+      </div>
+    </div>
+
+    <div style="background:#1a1a1a;border-radius:10px;padding:24px;border-left:3px solid #ef9f27;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#ef9f27;margin-bottom:10px;">Problema 2 — Mix de conteúdo inadequado</div>
+      <div style="font-size:28px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">~39% <span style="font-size:16px;color:#666;">dos posts sem alcance</span></div>
+      <div style="font-size:12px;color:#888;line-height:1.7;">
+        Posts de agenda e institucional (inaugurações, eventos locais, datas comemorativas) não têm potencial de viralização.<br>
+        Exemplos reais: escola de costura <strong style="color:#e24b4a">4,4k</strong> · evento Delmar Hotel <strong style="color:#e24b4a">6,4k</strong> · Emancipação Política <strong style="color:#e24b4a">6,6k</strong>.<br>
+        Esses posts <strong style="color:#aaa">destroem a média</strong> do perfil.
+      </div>
+    </div>
+
+    <div style="background:#1a1a1a;border-radius:10px;padding:24px;border-left:3px solid #ef9f27;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#ef9f27;margin-bottom:10px;">Problema 3 — Conteúdo forte afogado no volume</div>
+      <div style="font-size:28px;font-weight:500;color:#e8e6e1;margin-bottom:8px;">270x <span style="font-size:16px;color:#666;">de variação entre posts</span></div>
+      <div style="font-size:12px;color:#888;line-height:1.7;">
+        Melhor reel: <strong style="color:#1d9e75">1,19M views</strong> · Pior reel: <strong style="color:#e24b4a">4,4k views</strong>.<br>
+        Os reels virais existem, mas aparecem no meio de dezenas de posts medianos. O algoritmo não consegue identificar o padrão forte do perfil porque o <strong style="color:#aaa">sinal está diluído</strong> pelo ruído.
+      </div>
+    </div>
+
+    <div style="background:#1a1a1a;border-radius:10px;padding:24px;border-left:3px solid #3266ad;grid-column:1/-1;">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#3266ad;margin-bottom:10px;">Problema 4 — Ausência de rosto e identidade visual</div>
+      <div style="font-size:22px;font-weight:500;color:#e8e6e1;margin-bottom:16px;">Rodrigo aparece pouco. O conteúdo não tem dono.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;color:#555;margin-bottom:8px;">O que os dados mostram</div>
+          <div style="font-size:12px;color:#888;line-height:1.8;">
+            Dos 7 melhores reels do perfil, <strong style="color:#aaa">6 têm Rodrigo falando diretamente</strong> — com posicionamento claro, antagonismo direto ao governo ou reação emocional a um fato.<br><br>
+            Os posts que <strong style="color:#e24b4a">não alcançam</strong> seguem um padrão diferente: cortes de entrevistas de terceiros, vídeos da internet com capa genérica, ou eventos onde Rodrigo aparece de forma secundária.<br><br>
+            O algoritmo do Instagram distribui conteúdo para <em>não-seguidores</em> quando identifica um criador com rosto, voz e posicionamento reconhecíveis. Sem isso, o post compete como conteúdo anônimo.
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;color:#555;margin-bottom:8px;">O padrão dos concorrentes</div>
+          <div style="font-size:12px;color:#888;line-height:1.8;">
+            <strong style="color:#aaa">Nikolas Ferreira:</strong> rosto sempre presente, fala direta para câmera, tom de confronto com dados. Média de 15,4M views por reel.<br><br>
+            <strong style="color:#aaa">Eduardo Bolsonaro:</strong> aparece em todos os 8 reels do período, quase sempre em formato de declaração direta ou reação. Melhor reel: 4,6M views.<br><br>
+            <strong style="color:#aaa">André Fernandes:</strong> identidade regional fortíssima (Ceará), fala direta para câmera, 9 posts com média de 6,2M views cada. Pior reel: 1,82M.<br><br>
+            Os três têm em comum: <strong style="color:#aaa">você sabe quem é a pessoa em 2 segundos</strong> de vídeo. Com Rodrigo, essa identificação imediata ainda não acontece de forma consistente.
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;text-transform:uppercase;color:#555;margin-bottom:8px;">O que precisa mudar</div>
+          <div style="font-size:12px;color:#888;line-height:1.8;">
+            <strong style="color:#aaa">Eliminar cortes genéricos do feed principal.</strong> Vídeos de entrevistas de terceiros ou clipes da internet não constroem identidade — e performam abaixo da média do perfil.<br><br>
+            <strong style="color:#aaa">Gravar mais com o próprio rosto.</strong> Rodrigo falando diretamente para a câmera — com opinião, dados e antagonismo claro — é o formato que já provou funcionar no perfil.<br><br>
+            <strong style="color:#aaa">Ter um gancho reconhecível.</strong> Nikolas tem o tom irônico com dados. André tem a identidade regional com escala nacional. Rodrigo precisa de um formato próprio que os seguidores reconheçam antes de terminar os 3 primeiros segundos do vídeo.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONCLUSÃO -->
+  <div style="background:#111;border:1px solid #2a2a2a;border-radius:10px;padding:28px;text-align:center;">
+    <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#555;margin-bottom:14px;">Conclusão</div>
+    <div style="font-size:17px;color:#e8e6e1;line-height:1.7;max-width:700px;margin:0 auto;">
+      "Você está postando como um <strong>assessor de imprensa</strong> que precisa documentar tudo —<br>
+      mas o algoritmo premia quem posta como um <strong>criador de conteúdo</strong> que escolhe batalhas."
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const tk = { color:'#666', font:{size:11} };
+const gr = { color:'rgba(255,255,255,0.06)' };
+
+new Chart(document.getElementById('c1'),{type:'bar',data:{
+  labels:['Nikolas','André','E.Bolsonaro','Gayer','Rodrigo'],
+  datasets:[{data:[118.3,56,43.3,17.6,11.05],backgroundColor:['#3266ad','#3266ad','#3266ad','#3266ad','#e24b4a'],borderRadius:4}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'M views'}}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{...tk,callback:v=>v+'M'},grid:gr}}}});
+
+new Chart(document.getElementById('c2'),{type:'bar',data:{
+  labels:['Nikolas','André','E.Bolsonaro','Gayer','Rodrigo'],
+  datasets:[{data:[14789,6224,1030,419,139],backgroundColor:['#3266ad','#3266ad','#3266ad','#3266ad','#e24b4a'],borderRadius:4}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString('pt-BR')+'k views/reel'}}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{...tk,callback:v=>v>=1000?(v/1000).toFixed(0)+'M':v+'k'},grid:gr}}}});
+
+new Chart(document.getElementById('c3'),{type:'bar',data:{
+  labels:['Rodrigo','Gayer','E.Bolsonaro','André','Nikolas'],
+  datasets:[{data:[97,50,52,9,9],backgroundColor:['#e24b4a','#3266ad','#3266ad','#3266ad','#3266ad'],borderRadius:4}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:tk,grid:gr}}}});
+
+new Chart(document.getElementById('c5'),{type:'bar',data:{
+  labels:['+500k Viral','100k–500k Bom','50k–100k Médio','20k–50k Med-baixo','10k–20k Baixo','-10k Muito baixo'],
+  datasets:[{data:[6,23,11,20,12,3],backgroundColor:['#1d9e75','#3266ad','#3266ad','#ef9f27','#ef9f27','#e24b4a'],borderRadius:4}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{...tk,maxRotation:30,autoSkip:false},grid:{display:false}},y:{ticks:tk,grid:gr}}}});
+new Chart(document.getElementById('cComp1'),{type:'bar',data:{
+  labels:['Nikolas','André','E.Bolsonaro','Gayer','Rodrigo'],
+  datasets:[{data:[13144279,6224599,832445,352000,113918],backgroundColor:['#3266ad','#3266ad','#3266ad','#3266ad','#e24b4a'],borderRadius:4,label:'Views/post'}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString('pt-BR')+' views/post'}}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{...tk,callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'k':v},grid:gr}}}});
+
+new Chart(document.getElementById('cComp2'),{type:'bar',data:{
+  labels:['Nikolas','André','Eduardo','Gayer','Rodrigo'],
+  datasets:[{data:[6115454,1823951,226259,94606,2077],backgroundColor:['#3266ad','#3266ad','#3266ad','#3266ad','#e24b4a'],borderRadius:4,label:'Pior reel'}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString('pt-BR')+' views'}}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{...tk,callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'k':v},grid:gr}}}});
+
+new Chart(document.getElementById('cComp3'),{type:'bar',data:{
+  labels:['Nikolas','André','Eduardo','Gayer','Rodrigo'],
+  datasets:[{data:[27843480,15350013,5747031,1628598,1190800],backgroundColor:['#3266ad','#3266ad','#3266ad','#3266ad','#e24b4a'],borderRadius:4,label:'Melhor reel'}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString('pt-BR')+' views'}}},scales:{x:{ticks:tk,grid:{display:false}},y:{ticks:{...tk,callback:v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?(v/1000).toFixed(0)+'k':v},grid:gr}}}});
+</script>
+</body>
+</html>
